@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robux Rewards</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#080b12;color:#fff}
+header{padding:25px 15px;text-align:center;background:#111827;border-bottom:1px solid #293244}
+h1{margin:0 0 8px;font-size:30px}
+header p{margin:0;color:#9ca3af}
+.container{max-width:900px;margin:auto;padding:20px 15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#121824;border:1px solid #293244;border-radius:16px;padding:18px;text-align:center;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#ff3d8d}
+.robux{height:105px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.amount{font-size:22px;font-weight:800}
+.label{color:#9ca3af;margin-top:5px}
+.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.box{width:min(430px,100%);background:#111827;border:1px solid #303746;border-radius:18px;padding:22px}
+.box h2{margin-top:0}
+input{width:100%;padding:14px;margin:7px 0;border-radius:10px;border:1px solid #374151;background:#171d28;color:#fff;outline:none}
+.action{width:100%;padding:13px;margin-top:8px;border:0;border-radius:10px;background:#ff3d8d;color:#fff;font-weight:bold}
+.close{float:right;border:0;background:#dc2626;color:#fff;border-radius:50%;width:32px;height:32px}
+.note{color:#9ca3af;font-size:12px;margin-top:12px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🪙 Robux Rewards</h1>
+<p>Select your Robux package</p>
+</header>
+
+<div class="container">
+<div class="grid" id="grid"></div>
+</div>
+
+<div class="modal" id="modal">
+<div class="box">
+<button class="close" onclick="closeModal()">×</button>
+<h2 id="title"></h2>
+<p>Enter your Roblox username</p>
+
+<input id="username1" type="text" placeholder="USERNAME 1" autocomplete="off">
+<input id="username2" type="text" placeholder="USERNAME 2" autocomplete="off">
+
+<button class="action" onclick="submitUsernames()">CONTINUE</button>
+
+<div class="note">
+Account verification uses usernames only. Never enter your Roblox password here.
+</div>
+</div>
+</div>
+
+<script>
+const amounts=[40,80,160,320,640,1280,2560,5120,10240,20480];
+const grid=document.getElementById("grid");
+const modal=document.getElementById("modal");
+const title=document.getElementById("title");
+
+amounts.forEach(amount=>{
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+    <div class="robux">🪙</div>
+    <div class="amount">${amount.toLocaleString()} Robux</div>
+    <div class="label">Select package</div>
+  `;
+  card.onclick=()=>{
+    title.textContent=amount.toLocaleString()+" Robux";
+    modal.classList.add("show");
+  };
+  grid.appendChild(card);
+});
+
+function closeModal(){
+  modal.classList.remove("show");
+}
+
+function submitUsernames(){
+  const u1=document.getElementById("username1").value.trim();
+  const u2=document.getElementById("username2").value.trim();
+
+  if(!u1 && !u2){
+    alert("Please enter at least one username.");
+    return;
+  }
+
+  alert("Request created. Username information has not been sent anywhere yet.");
+}
+
+modal.onclick=e=>{
+  if(e.target===modal) closeModal();
+};
+</script>
+
+</body>
+</html>
